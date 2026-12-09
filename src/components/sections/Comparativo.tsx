@@ -101,6 +101,9 @@ function AntesDepois() {
     setX(clamp(((e.clientX - r.left) / r.width) * 100));
   };
 
+  // Obs.: a classe .rv (animação de entrada) fica num wrapper, porque o React
+  // reescreve o className do quadro ao arrastar e removeria a classe .in.
+
   // dica: a divisória se mexe sozinha uma vez quando aparece
   useEffect(() => {
     const el = ref.current;
@@ -142,9 +145,10 @@ function AntesDepois() {
   };
 
   return (
+    <div className="rv">
     <div
       ref={ref}
-      className={`ba rv${drag ? ' drag' : ''}`}
+      className={`ba${drag ? ' drag' : ''}`}
       style={{ '--x': `${x}%` } as CSSProperties}
       onPointerDown={(e) => {
         dragRef.current = true;
@@ -171,6 +175,7 @@ function AntesDepois() {
         aria-label="Comparar antes e depois"
         onChange={(e) => setX(Number(e.target.value))}
       />
+    </div>
     </div>
   );
 }
